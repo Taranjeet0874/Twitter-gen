@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Twitter Mock Feed • Generis</title>
+    <style>
+        :root {
+            --bg: #000;          /* main background */
+            --card: #000;        /* card/feed background */
+            --text: #e7e9ea;     /* primary text */
+            --muted: #71767b;    /* muted text */
+            --brand: #1d9bf0;    /* Twitter blue */
+            --border: #2f3336;   /* subtle border */
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,.6);
+            --maxw: 1200px;
+            --gap: 20px;
+        }
+        *{box-sizing:border-box}
+        html,body{margin:0;padding:0;background:var(--bg);font-family:system-ui, sans-serif;color:var(--text)}
+
+        a{color:var(--brand);text-decoration:none}
+        a:hover{text-decoration:underline}
+
+        /* Layout */
+        .container {
+            display: grid;
+            grid-template-columns: 250px minmax(0,600px) 300px;
+            gap: var(--gap);
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 10px;
+        }
+        @media (max-width: 1000px){
+            .container{grid-template-columns: 80px minmax(0,1fr)}
+            .sidebar-right{display:none}
+        }
+        @media (max-width: 700px){
+            .container{grid-template-columns:1fr}
+            .sidebar-left{display:none}
+        }
+
+        /* Sidebar Left */
+        .sidebar-left{
+            position: sticky; top:0; height:100vh; padding:10px;
+            display:flex; flex-direction:column; align-items:flex-end;
+        }
+        .nav-link{
+            font-size:20px; padding:12px; border-radius:9999px; cursor:pointer;
+            color:var(--text);
+        }
+        .nav-link:hover{background:#e8f5fe; color:var(--brand)}
+
+        /* Sidebar Right */
+        .sidebar-right{
+            position: sticky; top:10px; height:fit-content; background:var(--card);
+            border-radius:var(--radius); box-shadow:var(--shadow); padding:14px;
+        }
+        .widget h4{margin:0 0 10px; font-size:16px; color:var(--text)}
+        .widget ul{list-style:none; padding:0; margin:0}
+        .widget li{padding:10px 0; border-bottom:1px solid var(--border); font-size:14px}
+        .widget li:last-child{border-bottom:none}
+
+        /* Feed */
+        .feed{
+            border-left:1px solid var(--border);
+            border-right:1px solid var(--border);
+            min-width:0;
+        }
+        .composer{
+            display:flex; gap:10px; padding:12px; border-bottom:1px solid var(--border);
+        }
+        .composer img{
+            width:48px;height:48px;border-radius:50%;object-fit:cover
+        }
+        .composer-input{
+            flex:1; border:none; outline:none; font-size:16px; color:var(--muted)
+        }
+
+        .tweet{
+            border-bottom:1px solid var(--border);
+            padding:12px; display:flex; gap:12px;
+            opacity:0; transform:translateY(30px); transition:all .6s ease;
+        }
+        .tweet.visible{opacity:1; transform:translateY(0)}
+        .avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0}
+        .avatar img{width:100%;height:100%;object-fit:cover}
+        .tweet-body{flex:1}
+        .tweet-header{display:flex; align-items:center; gap:6px; font-size:14px}
+        .tweet-header strong{color:var(--text)}
+        .tweet-header span{color:var(--muted); font-size:13px}
+        .tweet-text{margin:4px 0 8px; font-size:15px; line-height:1.4}
+        .tweet-body img{width:100%; border-radius:var(--radius); margin-top:8px; border:1px solid var(--border)}
+        .tweet-body video{width:100%; border-radius:var(--radius); margin-top:8px; border:1px solid var(--border)}
+        .tweet-footer{display:flex; justify-content:space-between; margin-top:10px; font-size:14px; color:var(--muted)}
+        .tweet-footer span{cursor:pointer}
+        .tweet-footer span:hover{color:var(--brand)}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Sidebar Left -->
+    <aside class="sidebar-left">
+        <div class="nav-link">🏠</div>
+        <div class="nav-link">🔍</div>
+        <div class="nav-link">🔔</div>
+        <div class="nav-link">✉️</div>
+        <div class="nav-link">👤</div>
+    </aside>
+
+    <!-- Feed -->
+    <main class="feed" aria-label="Feed">
+        <!-- Composer -->
+        <div class="composer">
+            <img src="generis_group_logo.jpeg" alt="Generis Logo">
+            <input class="composer-input" placeholder="What’s happening?" />
+        </div>
+
+        <!-- Tweet 1 -->
+        <article class="tweet" aria-label="Tweet 1">
+            <div class="avatar"><img src="generis_group_logo.jpeg" alt="Generis Logo"></div>
+            <div class="tweet-body">
+                <div class="tweet-header">
+                    <strong>Generis</strong><span>@Generis · 1m</span>
+                </div>
+                <div class="tweet-text">Check out our latest marketing insights!</div>
+                <video controls>
+                    <source src="video.mp4" type="video/mp4">
+                </video>
+                <div class="tweet-footer">
+                    <span>💬 15</span><span>🔁 10</span><span>❤️ 120</span><span>↗️</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tweet 2 -->
+        <article class="tweet" aria-label="Tweet 2">
+            <div class="avatar"><img src="generis_group_logo.jpeg" alt="Generis Logo"></div>
+            <div class="tweet-body">
+                <div class="tweet-header">
+                    <strong>Generis</strong><span>@Generis · 5m</span>
+                </div>
+                <div class="tweet-text">Highlights from our recent event 🎉</div>
+                <img src="assets/pic1.jpeg" alt="Event image">
+                <div class="tweet-footer">
+                    <span>💬 22</span><span>🔁 14</span><span>❤️ 98</span><span>↗️</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tweet 3 -->
+        <article class="tweet" aria-label="Tweet 3">
+            <div class="avatar"><img src="generis_group_logo.jpeg" alt="Generis Logo"></div>
+            <div class="tweet-body">
+                <div class="tweet-header">
+                    <strong>Generis</strong><span>@Generis · 10m</span>
+                </div>
+                <div class="tweet-text">Building the future of marketing 🚀</div>
+                <img src="assets/pic2.jpeg" alt="Marketing visual">
+                <div class="tweet-footer">
+                    <span>💬 30</span><span>🔁 20</span><span>❤️ 150</span><span>↗️</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tweet 4 -->
+        <article class="tweet" aria-label="Tweet 4">
+            <div class="avatar"><img src="generis_group_logo.jpeg" alt="Generis Logo"></div>
+            <div class="tweet-body">
+                <div class="tweet-header">
+                    <strong>Generis</strong><span>@Generis · 20m</span>
+                </div>
+                <div class="tweet-text">Networking that matters 💡</div>
+                <img src="assets/pic3.jpeg" alt="Networking visual">
+                <div class="tweet-footer">
+                    <span>💬 12</span><span>🔁 7</span><span>❤️ 110</span><span>↗️</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Tweet 5 -->
+        <article class="tweet" aria-label="Tweet 5">
+            <div class="avatar"><img src="generis_group_logo.jpeg" alt="Generis Logo"></div>
+            <div class="tweet-body">
+                <div class="tweet-header">
+                    <strong>Generis</strong><span>@Generis · 30m</span>
+                </div>
+                <div class="tweet-text">See what’s next at Generis 🔮</div>
+                <img src="assets/pic4.jpeg" alt="Future visual">
+                <div class="tweet-footer">
+                    <span>💬 8</span><span>🔁 5</span><span>❤️ 75</span><span>↗️</span>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Sidebar Right -->
+    <aside class="sidebar-right">
+        <div class="widget">
+            <h4>Trends for you</h4>
+            <ul>
+                <li>#MarketingIn2025</li>
+                <li>#AIHealthcare</li>
+                <li>#RemoteWorkFuture</li>
+                <li>#GenerisEvents</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+<script>
+    // Reveal tweets on scroll
+    const tweets = document.querySelectorAll('.tweet');
+    const revealTweets = () => {
+        tweets.forEach(tweet => {
+            const rect = tweet.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50) tweet.classList.add('visible');
+        });
+    };
+    window.addEventListener('scroll', revealTweets);
+    window.addEventListener('load', revealTweets);
+</script>
+</body>
+</html>
